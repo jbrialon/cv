@@ -49,8 +49,9 @@ const imageUrl = new URL(`/og-image-${currentLocale}.jpg`, Astro.site);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
-    <script defer src="/_i/c.js" data-website-id="60761441-3638-4b6e-8baf-de463e6a83e6"></script>
-
+    {import.meta.env.PROD && (
+      <script is:inline defer src="/_i/c.js" data-website-id="60761441-3638-4b6e-8baf-de463e6a83e6"></script>
+    )}
   </head>
   <body>
     <slot />
